@@ -12,6 +12,16 @@ function period(s: string | null, e: string | null) {
   return a || b || "";
 }
 
+const SKILLS: { group: string; items: string[] }[] = [
+  { group: "Frontend", items: ["React", "Next.js", "React Native (Expo)", "TypeScript", "Tailwind", "Ant Design", "Zustand", "UI/UX"] },
+  { group: "Backend", items: ["Node.js", "Express", "Fastify", "REST API", "JWT", "Zod", "node-cron"] },
+  { group: "Database", items: ["MongoDB", "Mongoose", "MongoDB Atlas"] },
+  { group: "AI", items: ["OpenAI", "Claude (Anthropic)", "RAG", "Higgsfield", "Google Veo 3", "MCP"] },
+  { group: "커머스 · 자동화 연동", items: ["Cafe24 (API·FTP)", "네이버·META·카카오 광고 API", "이카운트(ECOUNT)", "카카오 알림톡", "Puppeteer", "Notion API"] },
+  { group: "이미지 · 문서", items: ["sharp", "next/og (Satori)", "ExcelJS", "JSZip"] },
+  { group: "인프라 · 배포", items: ["Vercel", "cloudtype", "Windows 스케줄러"] },
+];
+
 export default async function Home() {
   const projects = await getProjects();
   const inProgress = projects.filter((p) => p.status === "진행중").length;
@@ -21,6 +31,7 @@ export default async function Home() {
       <header className="site-head">
         <span className="mark">이승환</span>
         <nav>
+          <a href="#skills">Skills</a>
           <a href="#work">Work</a>
           <a href="mailto:leshwann@naver.com">Contact</a>
         </nav>
@@ -45,6 +56,25 @@ export default async function Home() {
           <div className="stat"><strong>{projects.length}</strong><span>프로젝트</span></div>
           <div className="stat"><strong>{inProgress}</strong><span>진행 중</span></div>
           <div className="stat stat--text"><strong>Web · App · Server</strong><span>작업 범위</span></div>
+        </div>
+      </section>
+
+      <section id="skills" className="skills">
+        <div className="sec-head">
+          <h2>Skills</h2>
+          <span className="count">기술 역량</span>
+        </div>
+        <div className="skill-grid">
+          {SKILLS.map((s) => (
+            <div key={s.group} className="skill-group">
+              <div className="skill-label">{s.group}</div>
+              <div className="skill-pills">
+                {s.items.map((it) => (
+                  <span key={it} className="skill-pill">{it}</span>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 
