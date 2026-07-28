@@ -24,7 +24,7 @@ const SKILLS: { group: string; items: string[] }[] = [
 
 export default async function Home() {
   const projects = await getProjects();
-  const inProgress = projects.filter((p) => p.status === "진행중").length;
+  const deployed = projects.filter((p) => ["유지보수", "완료"].includes(p.status)).length;
 
   return (
     <div className="wrap">
@@ -54,7 +54,7 @@ export default async function Home() {
         </div>
         <div className="hero-stats">
           <div className="stat"><strong>{projects.length}</strong><span>프로젝트</span></div>
-          <div className="stat"><strong>{inProgress}</strong><span>진행 중</span></div>
+          <div className="stat"><strong>{deployed}</strong><span>배포·운영</span></div>
           <div className="stat stat--text"><strong>Web · App · Server</strong><span>작업 범위</span></div>
         </div>
       </section>

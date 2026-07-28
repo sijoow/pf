@@ -59,9 +59,9 @@ function mapProject(page: any): Project {
   };
 }
 
-// 상태 정렬 우선순위(진행중 먼저)
+// 상태 정렬 우선순위 — 실제 배포·운영 중인 것(유지보수·완료)을 먼저 노출(이직용)
 const STATUS_ORDER: Record<string, number> = {
-  "진행중": 0, "유지보수": 1, "완료": 2, "기획중": 3, "보류": 4,
+  "유지보수": 0, "완료": 1, "진행중": 2, "기획중": 3, "보류": 4,
 };
 
 export async function getProjects(): Promise<Project[]> {
