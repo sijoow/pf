@@ -6,3 +6,10 @@
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# 비공개 프로젝트와 사진(회사 공개 허락을 기다리는 것). 관리 화면에서 공개로 바꾸면 옮겨진다
+/content/private
+/public/work-private
+# 관리 화면의 백업과 휴지통
+/content/.backup
+/content/.trash

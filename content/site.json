@@ -1,0 +1,17 @@
+{
+  "name": "이승환",
+  "eyebrow": "Frontend · Fullstack Developer",
+  "headline": ["보기 좋은 화면과", "잘 도는 시스템을", "함께 만듭니다."],
+  "lede": "프론트엔드에서 출발해 백엔드·데이터·자동화까지 영역을 넓혀온 개발자입니다. 커머스·광고·고객 운영의 실제 문제를 웹·앱·서버로 풀어냅니다.",
+  "email": "leshwann@naver.com",
+  "scope": "Web · App · Server",
+  "skills": [
+    { "group": "Frontend", "items": ["React", "Next.js", "React Native (Expo)", "TypeScript", "Tailwind", "Ant Design", "Zustand", "UI/UX"] },
+    { "group": "Backend", "items": ["Node.js", "Express", "Fastify", "REST API", "JWT", "Zod", "node-cron"] },
+    { "group": "Database", "items": ["MongoDB", "Mongoose", "MongoDB Atlas"] },
+    { "group": "AI", "items": ["OpenAI", "Claude (Anthropic)", "RAG", "Higgsfield", "Google Veo 3", "MCP"] },
+    { "group": "커머스 · 자동화 연동", "items": ["Cafe24 (API·FTP)", "네이버·META·카카오 광고 API", "이카운트(ECOUNT)", "카카오 알림톡", "Puppeteer"] },
+    { "group": "이미지 · 문서", "items": ["sharp", "next/og (Satori)", "ExcelJS", "JSZip"] },
+    { "group": "인프라 · 배포", "items": ["Vercel", "cloudtype", "Windows 스케줄러"] }
+  ]
+}
