@@ -6,8 +6,8 @@
   "order": 240,
   "title": "CS Self Guide (셀프 상담 가이드 + CS 센터 베타)",
   "summary": "고객이 스스로 답을 찾는 상담 안내(운영 중)에, 채팅·톡톡·게시판·전화 상담을 한곳에서 다루는 CS 센터(베타)를 더했다",
-  "status": "유지보수",
-  "role": "Fullstack",
+  "status": "라이브 중",
+  "role": "1인 기획·디자인·개발 (Fullstack)",
   "company": "Yogibo",
   "category": [
     "Web",

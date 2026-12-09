@@ -6,8 +6,8 @@
   "order": 210,
   "title": "VMD 가격표 이미지 자동화 시스템",
   "summary": "엑셀 한 장을 올리면 이름으로 상품 사진을 찾아 매장 가격표 그림을 여러 장 만들고, zip으로 내려받는 도구",
-  "status": "유지보수",
-  "role": "Fullstack",
+  "status": "라이브 중",
+  "role": "1인 기획·디자인·개발 (Fullstack)",
   "company": "Yogibo",
   "category": [
     "Web",

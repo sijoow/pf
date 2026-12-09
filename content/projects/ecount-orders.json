@@ -6,8 +6,8 @@
   "order": 250,
   "title": "이카운트 ERP 판매 자료 수집 자동화",
   "summary": "이카운트(회사 ERP)의 판매 자료를 정해진 시간에 내려받아 정리하고 DB에 넣는 자동화다",
-  "status": "유지보수",
-  "role": "Backend",
+  "status": "라이브 중",
+  "role": "1인 기획·개발 (Backend)",
   "company": "Yogibo",
   "category": [
     "Backend",

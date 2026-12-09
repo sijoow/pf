@@ -30,4 +30,4 @@ export type Project = {
   chapters: Chapter[];
 };
 
-export const STATUSES = ["운영 중", "유지보수", "완료", "진행중", "기획중", "보류"];
+export const STATUSES = ["라이브 중", "유지보수", "완료", "진행중", "기획중", "보류"];

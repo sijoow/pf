@@ -80,7 +80,7 @@ export default function Home() {
   const site = getSite();
   const projects = getProjects();
   const m = getMap(projects);
-  const deployed = projects.filter((p) => ["운영 중", "유지보수", "완료"].includes(p.status)).length;
+  const deployed = projects.filter((p) => ["라이브 중", "유지보수", "완료"].includes(p.status)).length;
   const village = artOf("village.webp");
   const studio = artOf("studio.webp");
   const lifeCount = m.groups.reduce((n, g) => n + g.items.length, 0);

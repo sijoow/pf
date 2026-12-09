@@ -6,8 +6,8 @@
   "order": 290,
   "title": "광고 통합 대시보드",
   "summary": "네 매체의 광고 자료와 쇼핑몰 실제 매출을 한 화면에서 견주고, GFA는 엑셀로 올려 함께 보는 사내 대시보드다.",
-  "status": "유지보수",
-  "role": "Fullstack",
+  "status": "라이브 중",
+  "role": "1인 기획·디자인·개발 (Fullstack)",
   "company": "Yogibo",
   "category": [
     "Web",
