@@ -69,7 +69,7 @@ function hideUnused(slug: string, used: Set<string>) {
 }
 
 const pictures = (p: Project) =>
-  [p.cover?.src, ...p.chapters.flatMap((c) => c.steps.flatMap((s) => [s.pc?.src, s.phone?.src]))].filter((x) => x !== undefined).map((x) => path.posix.basename(x));
+  [p.cover?.src, ...p.chapters.flatMap((c) => c.steps.flatMap((s) => [s.pc?.src, s.pc?.video, s.phone?.src, s.phone?.video]))].filter((x) => x !== undefined).map((x) => path.posix.basename(x));
 
 export function saveProject(input: Project): Project {
   assertSlug(input.slug);
@@ -97,7 +97,9 @@ export function saveProject(input: Project): Project {
 
   backup(p.slug);
   const fix = (scr: Screen | undefined, hidden: boolean) => {
-    if (scr) scr.src = place(scr.src, p.slug, hidden);
+    if (!scr) return;
+    scr.src = place(scr.src, p.slug, hidden);
+    if (scr.video) scr.video = place(scr.video, p.slug, hidden);
   };
   for (const c of p.chapters) {
     for (const s of c.steps) {

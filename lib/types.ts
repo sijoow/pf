@@ -1,6 +1,6 @@
 // 사진 위치는 모두 사진 크기에 대한 % 값이다
 export type Mark = { x: number; y: number; w: number; h: number; text: string };
-export type Screen = { src: string; w: number; h: number; alt: string; marks: Mark[] };
+export type Screen = { src: string; w: number; h: number; alt: string; marks: Mark[]; video?: string }; // video 가 있으면 src 는 재생 전 그림이다
 export type Step = { id: string; title: string; text: string; pc?: Screen; phone?: Screen; checks?: string[] };
 export type Chapter = { id: string; title: string; lead?: string; private?: boolean; steps: Step[] };
 export type Section = { heading: string; paragraphs: string[] };

@@ -58,6 +58,7 @@ export function Tour({ title, chapters }: { title: string; chapters: Chapter[] }
   useEffect(() => {
     if (at < 0) return;
     const key = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLVideoElement) return; // 영상에서는 화살표가 앞뒤로 감기다
       if (e.key === "ArrowRight") go(at + 1);
       if (e.key === "ArrowLeft") go(at - 1);
     };
@@ -101,6 +102,7 @@ export function Tour({ title, chapters }: { title: string; chapters: Chapter[] }
                     <span className={"tour-thumb" + (t?.[0] === "phone" ? " is-phone" : "")}>
                       {t && <Image src={t[1].src} width={t[1].w} height={t[1].h} alt="" sizes="(max-width: 680px) 92vw, 320px" />}
                       {s.pc && s.phone && <span className="tour-badge">PC · 폰</span>}
+                      {t?.[1].video && <span className="tour-badge">▶ 영상</span>}
                     </span>
                     <strong>{s.title}</strong>
                     <span className="tour-text">{s.text}</span>
@@ -139,7 +141,10 @@ export function Tour({ title, chapters }: { title: string; chapters: Chapter[] }
 
             <div
               className="tv-stage"
-              onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
+              onTouchStart={(e) => {
+                // 영상의 재생 막대를 끌 때는 다음 걸음으로 넘기지 않는다
+                touch.current = e.target instanceof HTMLVideoElement ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY };
+              }}
               onTouchEnd={(e) => {
                 const s = touch.current;
                 if (!s) return;
@@ -164,7 +169,11 @@ export function Tour({ title, chapters }: { title: string; chapters: Chapter[] }
                   className={"tv-img is-" + shown[0]}
                   style={{ "--r": shown[1].w / shown[1].h, "--w": `${shown[1].w}px` } as CSSProperties}
                 >
-                  <Image src={shown[1].src} width={shown[1].w} height={shown[1].h} alt={shown[1].alt || now.step.title} sizes="(max-width: 900px) 100vw, 70vw" priority />
+                  {shown[1].video ? (
+                    <video src={shown[1].video} poster={shown[1].src} width={shown[1].w} height={shown[1].h} aria-label={shown[1].alt || now.step.title} controls playsInline preload="metadata" />
+                  ) : (
+                    <Image src={shown[1].src} width={shown[1].w} height={shown[1].h} alt={shown[1].alt || now.step.title} sizes="(max-width: 900px) 100vw, 70vw" priority />
+                  )}
                   {shown[1].marks.map((m, i) => (
                     <span
                       key={i}

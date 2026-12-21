@@ -279,6 +279,32 @@
       "lead": "그림이 움직이는 영상이 됩니다.",
       "steps": [
         {
+          "id": "elli-film",
+          "title": "엘리의 날개 (1분 11초)",
+          "text": "하늘을 날고 싶은 코끼리 엘리가 날개를 만들어 보는 대사 없는 단편입니다. 요기보 메이트 캐릭터로 만들었습니다. 컷마다 처음과 끝 그림을 정해 영상을 만들고, 잘못 그려진 부분과 컷이 바뀔 때 끊기는 소리를 ffmpeg와 Python 스크립트로 다듬었습니다.",
+          "pc": {
+            "src": "/work/videocreate/film-elli.webp",
+            "video": "/work/videocreate/film-elli.mp4",
+            "w": 1280,
+            "h": 720,
+            "alt": "엘리의 날개 단편 영상",
+            "marks": []
+          }
+        },
+        {
+          "id": "kwang-film",
+          "title": "크앙이의 특급 배달 (41초)",
+          "text": "우체부 공룡 크앙이가 상자 하나를 들고 기차, 흔들다리, 눈길을 지나 바닷가 등대까지 갑니다. 5초짜리 컷 여덟 개를 이었고, 장소가 바뀌어도 같은 캐릭터로 보이게 맞췄습니다.",
+          "pc": {
+            "src": "/work/videocreate/film-kwang.webp",
+            "video": "/work/videocreate/film-kwang.mp4",
+            "w": 1280,
+            "h": 720,
+            "alt": "크앙이의 특급 배달 단편 영상",
+            "marks": []
+          }
+        },
+        {
           "id": "miho",
           "title": "미호의 비밀 댄스",
           "text": "14초 초안 영상(480p)에서 뽑은 장면입니다.",
@@ -292,7 +318,7 @@
         },
         {
           "id": "elli",
-          "title": "엘리의 날개",
+          "title": "엘리의 날개 시험 컷",
           "text": "6초 컷입니다. 처음과 끝 그림을 정해 만들고, 속도와 잘못 그려진 부분을 다듬었습니다.",
           "pc": {
             "src": "/work/videocreate/frames-elli.webp",
