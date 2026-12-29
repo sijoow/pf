@@ -12,7 +12,8 @@
           "imgcreate",
           "videocreate",
           "price-tag",
-          "vmd3d"
+          "vmd3d",
+          "design-desk"
         ]
       },
       {
@@ -254,6 +255,7 @@
     "bookbook": "bookbook",
     "maeum-grim": "마음 그림",
     "imgcreate": "AI 이미지 제작",
-    "videocreate": "AI 영상 캔버스"
+    "videocreate": "AI 영상 캔버스",
+    "design-desk": "업무 요청 데스크"
   }
 }
