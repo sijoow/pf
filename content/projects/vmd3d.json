@@ -100,5 +100,11 @@
       ]
     }
   ],
-  "chapters": []
+  "chapters": [],
+  "cover": {
+    "src": "/work/vmd3d/cover-pc.webp",
+    "w": 1600,
+    "h": 1000,
+    "alt": "요기보 룸 스튜디오 3D 방 꾸미기 화면"
+  }
 }
