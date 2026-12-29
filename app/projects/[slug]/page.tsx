@@ -16,7 +16,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const slug = (await params).slug;
   const p = getProjects().find((x) => x.slug === slug);
-  return p ? { title: `${p.title} — ${getSite().name}`, description: p.summary } : {};
+  if (!p) return {};
+  const title = `${p.title} — ${getSite().name}`;
+  // 미리보기 그림: 대표 그림 → 공개 장의 첫 화면 → 사이트 기본 그림
+  const first = p.chapters.filter((c) => !c.private).flatMap((c) => c.steps).map((s) => s.pc || s.phone).find(Boolean);
+  const img = p.cover || first;
+  const images = img ? [{ url: img.src, width: img.w, height: img.h, alt: img.alt }] : [{ url: "/og.png", width: 1200, height: 630 }];
+  return { title, description: p.summary, openGraph: { type: "article", title, description: p.summary, images }, twitter: { card: "summary_large_image", images: images.map((i) => i.url) } };
 }
 
 const fmt = (d: string | null) => (d ? d.replace(/-/g, ".") : "");
